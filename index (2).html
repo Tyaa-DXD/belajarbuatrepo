@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Panduan singkat belajar mengirim project ke GitHub repository menggunakan Git." />
+  <title>Belajar Git Push | DevStart</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a2d;
+      --surface-2: #18233b;
+      --text: #edf2ff;
+      --muted: #a5b1ca;
+      --primary: #7c9cff;
+      --accent: #55dfb2;
+      --border: rgba(255,255,255,.1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 80% 0%, #1b2b50 0, transparent 32%), var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    header { border-bottom: 1px solid var(--border); background: rgba(11,16,32,.8); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.4px; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: #091326; background: var(--accent); font-weight: 900; }
+    .nav-links { display: flex; gap: 25px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta, .button { display: inline-flex; justify-content: center; align-items: center; padding: 11px 17px; border-radius: 10px; background: var(--primary); color: #081126; font-weight: 750; font-size: 14px; transition: transform .2s, filter .2s; }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .hero { padding: 88px 0 76px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; color: var(--accent); font-size: 13px; font-weight: 750; letter-spacing: 1.3px; text-transform: uppercase; }
+    h1 { margin: 17px 0; font-size: clamp(40px, 6vw, 65px); line-height: 1.06; letter-spacing: -2.8px; }
+    h1 span { color: var(--primary); }
+    .hero p { max-width: 570px; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 27px; }
+    .button.secondary { color: var(--text); background: transparent; border: 1px solid var(--border); }
+    .terminal { overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: #080d18; box-shadow: 0 25px 80px rgba(0,0,0,.35); transform: rotate(1deg); }
+    .terminal-top { height: 43px; display: flex; align-items: center; gap: 7px; padding: 0 15px; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #ff6e75; }
+    .dot:nth-child(2) { background: #ffc45c; }.dot:nth-child(3) { background: #58d7a5; }
+    pre { margin: 0; padding: 24px; overflow-x: auto; color: #dce6ff; font: 13px/2 "Cascadia Code", Consolas, monospace; }
+    .prompt { color: var(--accent); }.comment { color: #7888a8; }
+    section { padding: 65px 0; }
+    .section-heading { max-width: 650px; margin-bottom: 30px; }
+    .section-heading h2 { margin: 8px 0; font-size: clamp(28px, 4vw, 38px); letter-spacing: -1.2px; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .step, .info-card { padding: 23px; border: 1px solid var(--border); border-radius: 15px; background: linear-gradient(145deg, rgba(24,35,59,.9), rgba(18,26,45,.8)); }
+    .step-number { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px; color: var(--accent); background: rgba(85,223,178,.12); font-weight: 800; }
+    .step h3, .info-card h3 { margin: 15px 0 7px; font-size: 18px; }
+    .step p, .info-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .code-box { margin-top: 20px; border: 1px solid var(--border); border-radius: 15px; overflow: hidden; background: #080d18; }
+    .code-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 17px; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    .copy-btn { border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; color: var(--text); background: var(--surface-2); cursor: pointer; }
+    .copy-btn:hover { border-color: var(--primary); }
+    .code-box pre { padding: 18px 21px; }
+    .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+    .info-card strong { color: var(--accent); }
+    .callout { margin-top: 22px; padding: 18px 20px; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; background: rgba(85,223,178,.08); color: #cbd7eb; font-size: 14px; }
+    footer { margin-top: 35px; border-top: 1px solid var(--border); padding: 25px 0; color: var(--muted); font-size: 13px; }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 65px 0 45px; gap: 35px; }
+      .terminal { transform: none; }
+      .steps { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      h1 { letter-spacing: -1.8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Navigasi utama">
+        <a class="brand" href="#home"><span class="brand-mark">{ }</span> DevStart</a>
+        <div class="nav-links">
+          <a href="#dasar">Dasar Git</a>
+          <a href="#langkah">Langkah</a>
+          <a href="#perintah">Perintah</a>
+        </div>
+        <a class="nav-cta" href="#langkah">Mulai belajar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div>
+        <div class="eyebrow">● Panduan Git untuk pemula</div>
+        <h1>Kirim project ke GitHub, <span>tanpa drama.</span></h1>
+        <p>Pelajari cara menyimpan perubahan kode dan mengirimnya ke repository GitHub menggunakan Git. Mulai dari mengenal repository sampai menjalankan perintah <strong>git push</strong>.</p>
+        <div class="hero-actions">
+          <a class="button" href="#langkah">Pelajari langkahnya</a>
+          <a class="button secondary" href="#perintah">Lihat perintah Git</a>
+        </div>
+      </div>
+      <div class="terminal" aria-label="Contoh perintah Git di terminal">
+        <div class="terminal-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:8px">Terminal</span></div>
+        <pre><span class="comment"># Simpan perubahan project</span>
+<span class="prompt">$</span> git add .
+<span class="prompt">$</span> git commit -m "Update landing page"
+
+<span class="comment"># Kirim ke GitHub</span>
+<span class="prompt">$</span> git push origin main
+
+<span style="color:#55dfb2">✓ Berhasil dikirim ke repository!</span></pre>
+      </div>
+    </section>
+
+    <section id="dasar">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">01 / Kenali dulu</div>
+          <h2>Apa itu Git, GitHub, dan repository?</h2>
+          <p>Ketiganya saling berhubungan, tetapi punya tugas yang berbeda.</p>
+        </div>
+        <div class="info-grid">
+          <article class="info-card"><h3>Git</h3><p>Alat untuk melacak perubahan file dan mengelola versi project di komputer.</p></article>
+          <article class="info-card"><h3>GitHub</h3><p>Platform online untuk menyimpan repository Git dan berkolaborasi dengan orang lain.</p></article>
+          <article class="info-card"><h3>Repository (Repo)</h3><p>Tempat penyimpanan project beserta riwayat perubahan kodenya.</p></article>
+          <article class="info-card"><h3>Git Push</h3><p>Perintah untuk mengirim commit dari komputer lokal ke repository remote, misalnya GitHub.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="langkah">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">02 / Alur kerja</div>
+          <h2>Tiga langkah untuk push project</h2>
+          <p>Pastikan Git sudah terpasang dan repository GitHub sudah dibuat.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-number">1</div><h3>Stage perubahan</h3><p>Pilih file yang ingin dimasukkan ke dalam commit menggunakan <strong>git add</strong>.</p></article>
+          <article class="step"><div class="step-number">2</div><h3>Buat commit</h3><p>Simpan perubahan sebagai satu catatan versi dengan pesan yang menjelaskan perubahan.</p></article>
+          <article class="step"><div class="step-number">3</div><h3>Push ke GitHub</h3><p>Kirim commit ke branch repository remote menggunakan <strong>git push</strong>.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="perintah">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">03 / Praktik langsung</div>
+          <h2>Perintah Git yang perlu kamu tahu</h2>
+          <p>Jalankan perintah berikut melalui terminal di dalam folder project.</p>
+        </div>
+        <div class="code-box">
+          <div class="code-head"><span>Terminal · alur push pertama</span><button class="copy-btn" onclick="copyCode(this)">Salin perintah</button></div>
+          <pre id="git-commands">git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/USERNAME/NAMA-REPO.git
+git push -u origin main</pre>
+        </div>
+        <div class="callout"><strong>Catatan:</strong> Ganti URL repository dengan URL milikmu. Jika project sudah terhubung ke remote dan branch, untuk push berikutnya biasanya cukup jalankan <strong>git add .</strong>, <strong>git commit -m "pesan"</strong>, lalu <strong>git push</strong>.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container"><span>© 2026 DevStart · Belajar coding dari dasar.</span><span>Dibuat untuk latihan Git & GitHub.</span></div>
+  </footer>
+
+  <script>
+    function copyCode(button) {
+      const code = document.getElementById("git-commands").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const originalText = button.innerText;
+        button.innerText = "Tersalin!";
+        setTimeout(() => button.innerText = originalText, 1600);
+      }).catch(() => {
+        button.innerText = "Gagal menyalin";
+      });
+    }
+  </script>
+</body>
+</html>
